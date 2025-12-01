@@ -1,0 +1,71 @@
+use schoolDB(database)
+ create - ***db.teachers.insertOne({
+  name: "Mr. Sharma",
+  subject: "Maths",
+  experience: 5
+}) //creating new collection called teachers and insert new document 
+
+ ***db.teachers.find().pretty() //view all documents
+
+nosql is a non-relational database  that stores data without fixed schema 
+
+sql is a relational database where data are organized in tables(rows and columns) each with fixed schema
+
+fixed schema = means the structure of the database is predefined ,in fixed schema every row must follow the same structure
+
+non-relational database type of database that does not use tables, rows, 
+and columns like traditional relational (SQL) databases.
+
+
+ ****job of the files ****
+server.ts or app.ts = starts your server and connect everything (manager)
+routes= handles url like /api ,/author
+controller= this does the actual work , has the logic 
+models= defines mongodb schema and model, design how data looks
+middlewares= handles error,auth etc,security 
+
+
+***
+aggregation : aggregation is a way to process data in mongodb by passing it through a series of stages, 
+where each stage transforms or filters the data. the output of one stage is the input to the next stage.
+
+group: $group is an aggregation stage in MongoDB used to group multiple documents together based on a 
+specific field and then perform calculations (like total, average, min, max, etc.) for each group.
+
+how it works : It takes all documents in your collection and groups them according to the value of the 
+field you choose (like category, author, or city).
+
+project:$project is a MongoDB aggregation stage that is used to reshape documents by specifying which
+ fields to include, exclude, rename, or create new computed fields.
+
+ unwind:$unwind is an aggregation stage in MongoDB used to deconstruct (split) an array field from a document 
+ into multiple separate documents — one document for each element in the array.
+
+ usecase: Filter data inside arrays,
+
+ sort :$sort is an aggregation stage in MongoDB used to arrange documents in ascending or descending order based
+  on one or more fields.
+
+  limit: $limit means to control how many results you get from the database.
+It tells MongoDB to stop showing more data after a set number of results.
+
+addFields:$addFields is used in MongoDB to add new fields or change existing 
+fields in the documents during aggregation.
+
+usecase:To create new fields,To modify existing fields,To prepare data for next stages
+
+match :$match is an aggregation stage in MongoDB that filters documents based on specific conditions.
+It passes only the documents that match the given criteria to the next stage in the pipeline.
+
+
+mongoose middleware:Mongoose middleware are functions that run automatically before or after certain 
+actions (like saving, validating, updating, or deleting a document).
+They are also called hooks. 
+
+virtual :A virtual is a field that does not exist in the MongoDB database —
+but is created temporarily in your Mongoose model when you get or send data.
+
+This means that the field is not stored physically in your MongoDB collection.
+
+
+size : count the number of elements in an array 

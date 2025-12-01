@@ -1,0 +1,78 @@
+# Authentication API Tests
+@baseUrl = http://localhost:3000/api
+@authToken = {{login.response.body.token}}
+
+### 1. Register New User - Success Case
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test User",
+    "email": "test@example.com",
+    "password": "password123"
+}
+
+### 2. Register - Test Duplicate Email (Should Fail)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "name": "Another User",
+    "email": "test@example.com",
+    "password": "password456"
+}
+
+### 3. Login - Success Case
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "password123"
+}
+
+### 4. Login - Wrong Password (Should Fail)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "wrongpassword"
+}
+
+### 5. Get Profile - With Valid Token
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{authToken}}
+
+### 6. Get Profile - Without Token (Should Fail)
+GET {{baseUrl}}/auth/me
+
+### 7. Update Password - Success Case
+PATCH {{baseUrl}}/auth/update-password
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "currentPassword": "password123",
+    "newPassword": "newpassword123"
+}
+
+### 8. Login with New Password
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "newpassword123"
+}
+
+### 9. Login with Old Password (Should Fail)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "password123"
+}

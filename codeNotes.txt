@@ -1,0 +1,31 @@
+line : 50
+
+"/todos/:id"
+
+This is the route path.
+
+/todos → the base route for todos.
+
+/:id → a route parameter.
+
+The : tells Express that this part of the URL is dynamic.
+
+Whatever value the client puts here will be stored in req.params.id.
+
+app.get("/todos/:id", (req: Request, res: Response) => { 
+  const id = req.params.id!;
+  const todo = todos.find(t => t.id === parseInt(id));
+  if (!todo) return res.status(404).json({ message: "Todo not found" });
+  res.json(todo);
+});
+
+req =(parameters, body, headers.)
+
+
+const todo = todos.find(t => t.id === parseInt(id)); 
+
+find searches the array and return the first item that matched the condition 
+
+t => t.id === parseInt(id) = this is arrow function.each t in the array,it checks if the t .id is equal to id in the URL
+
+parseInt(id) converts the string id into numbers

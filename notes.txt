@@ -1,0 +1,77 @@
+middleware = a function that runs between req and res.It can change ,check or stop the request and either finish the request or pass it to the next function using next()
+
+
+hashing = hashing process of converting any input data(password or name ) into fixed length string of characters(hash) using mathematical algorithms
+
+Hashing converts passwords into a one-way string that cannot be reversed.
+
+crypto = built-in library that provides tools to secure data 
+
+statelessness in REST API = Each API call must contain all info (auth, parameters, data), and the server doesn’t keep client state between requests.
+
+
+statelessness communication = Every client request is independent; the server doesn’t remember past interactions between requests.
+
+
+http status code = HTTP status codes are three-digit numbers sent by a web server in response to a client's request 
+These codes indicate the outcome of the request, informing the client whether 
+it was successful, redirected, or encountered an error. 
+
+common http codes -200-299 = success
+200- OK , 201 created , 204 no content
+400-499 = client error
+400 Bad Request, 401 Unauthorized , 403 Forbidden, 404 Not Found,405 Method Not Allowed
+500-599= server error
+500 Internal Server Error , 502 Bad Gateway, 503 Service Unavailable
+300-399= redirection
+301 Moved Permanently , 302 Found (Temporary Redirect) 
+100-199= continue
+
+
+
+middleware is like a checkpoint between request and response (check login authentication,validation)
+
+authorization - Verify what the user is allowed to do.
+
+
+
+encryption : process of changing plain text to unreadable text(cipher text) so that only authorized people can read it 
+
+
+authentication- the process of verifying the identity of a user or system 
+
+
+RBAC (Role-Based Access Control)
+
+Asynchronous=It allows your program to wait for something to finish, but doesn’t block everything else.
+
+Pagination is the process of dividing large sets of data into smaller chunks (pages) instead of loading everything at once.
+
+A relational database (RDB) is a type of database that stores data in tables (also called relations) consisting 
+of rows and columns. Each row represents a single record, and each column represents a property (or attribute) of that record.
+
+
+mongodb is a nosql database that stores data as documents (json object) instead of tables. 
+                               or
+mongodb is an open sourced, document oriented  nosql database that stores data , json-like format called BSON.
+
+ Databases → Containers for collections
+
+Collections → Groups of documents (similar to tables in SQL)
+
+Documents → Individual records stored as key–value pairs (like JSON objects)
+
+open-source means anyone can use,modify, and share mongoDB for free ,the code is publicly available
+
+document oriented means MongoDB stores data in documents, not tables.(document in json object,key-value pair)
+
+ORM - object relational mapping ,tool that converts database tables into classes/objects and row into instance
+
+
+
+aggregation,
+group,project,unwind,sort,limit,addFields,match,mongoose-middleware-virtual,transaction,size.
+SDLC +agile methodology
+
+
+RBAC
